@@ -1,0 +1,16 @@
+{{ if and (eq .Section "articles") (not (in .Content "cta-box")) }}
+{{ $cat := "" }}{{ with .GetTerms "categories" }}{{ $cat = (index . 0).Data.Term }}{{ end }}
+<div class="cta-box">
+{{ if eq $cat "kaigyo" }}
+<p><strong>開業届は無料の作成サービスで作れます</strong><br>フォーム入力で開業届と青色申告承認申請書を作成できるサービスがあります</p>
+<a class="btn" href="https://px.a8.net/svt/ejp?a8mat=4BGAV0+276O8I+4JGQ+1NQUK2" rel="sponsored nofollow">マネーフォワード クラウド開業届を見る</a>
+<img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BGAV0+276O8I+4JGQ+1NQUK2" alt="">
+<p style="margin-top:12px"><a href="{{ "/articles/freee-mf-yayoi-hikaku/" | relURL }}">開業後に使う会計ソフトの3社比較はこちら</a></p>
+{{ else }}
+<p><strong>会計freee 公式サイト</strong><br>日々の仕訳や確定申告は、クラウド会計ソフトで自動化するとぐっと楽になります</p>
+<a class="btn" href="https://px.a8.net/svt/ejp?a8mat=4BGAV0+1DEZZM+3SPO+9FDXOI" rel="sponsored nofollow">freeeの公式サイトを見る</a>
+<img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BGAV0+1DEZZM+3SPO+9FDXOI" alt="">
+<p style="margin-top:12px"><a href="{{ "/articles/freee-mf-yayoi-hikaku/" | relURL }}">freee・マネーフォワード・弥生の3社比較はこちら</a></p>
+{{ end }}
+</div>
+{{ end }}

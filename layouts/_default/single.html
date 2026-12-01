@@ -23,6 +23,8 @@
   {{ end }}
   {{ .Content }}
 
+  {{ partial "cta.html" . }}
+
   {{ with .GetTerms "tags" }}
   <div class="post-tags">
     {{ range . }}<a class="tagchip" href="{{ .RelPermalink }}">#{{ .Title }}</a>{{ end }}
