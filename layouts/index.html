@@ -17,43 +17,39 @@
   <section class="block">
     <div class="sec-head"><span class="no">No.01</span><h2>新着記事</h2><span class="en">ARTICLES</span></div>
     <div class="cards">
-      {{ range where .Site.RegularPages "Section" "articles" }}
-      <div class="card">
-        <div class="meta"><span class="tag">{{ .Params.tag | default "記事" }}</span><span class="meta-r"><time>{{ .Date.Format "2006.01.02" }}</time>・約{{ .ReadingTime }}分</span></div>
-        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-        <p>{{ .Params.summary }}</p>
-        <a class="more" href="{{ .RelPermalink }}">続きを読む</a>
-      </div>
+      {{ range first 9 (where .Site.RegularPages "Section" "articles") }}
+      {{ partial "card.html" . }}
+      {{ end }}
+    </div>
+    <p class="more-row"><a href="{{ "/articles/" | relURL }}">→ 記事一覧（全記事）をみる</a></p>
+  </section>
+
+  <section class="block">
+    <div class="sec-head"><span class="no">No.02</span><h2>まず読んでほしい記事</h2><span class="en">FEATURED</span></div>
+    <div class="cards">
+      {{ range slice "freee-mf-yayoi-hikaku" "aoiro-shinkoku-guide" "kaigyo-todoke-guide" "keihi-kihon" }}
+      {{ with $.Site.GetPage (printf "/articles/%s" .) }}{{ partial "card.html" . }}{{ end }}
       {{ end }}
     </div>
   </section>
 
   <section class="block">
-    <div class="sec-head"><span class="no">No.02</span><h2>このサイトの3つの柱</h2><span class="en">ABOUT</span></div>
+    <div class="sec-head"><span class="no">No.03</span><h2>カテゴリから探す</h2><span class="en">CATEGORIES</span></div>
     <div class="cards">
-      <div class="card">
-        <div class="meta"><span class="tag">比較</span></div>
-        <h3>クラウド会計ソフト比較</h3>
-        <p>freee・マネーフォワード クラウド・弥生青色申告オンラインを、青色申告65万円控除・e-Tax・インボイス対応・料金で横並び比較します。</p>
-        <a class="more" href="{{ "/articles/freee-mf-yayoi-hikaku/" | relURL }}">比較記事を読む</a>
+      {{ range $slug, $name := .Site.Params.categories }}
+      {{ with $.Site.GetPage (printf "/categories/%s" $slug) }}
+      <div class="card cat-box">
+        <div class="meta"><span class="tag cat-{{ $slug }}">{{ $name }}</span><span class="meta-r">{{ len .Pages }}記事</span></div>
+        <p>{{ .Description }}</p>
+        <a class="more" href="{{ .RelPermalink }}">{{ $name }}の記事一覧へ</a>
       </div>
-      <div class="card">
-        <div class="meta"><span class="tag">手順</span></div>
-        <h3>青色申告・確定申告ガイド</h3>
-        <p>青色申告承認申請の期限、白色申告との違い、65万円控除の要件など、つまずきやすいポイントを手順で解説します。</p>
-        <a class="more" href="{{ "/articles/aoiro-shinkoku-guide/" | relURL }}">ガイドを読む</a>
-      </div>
-      <div class="card">
-        <div class="meta"><span class="tag">実体験</span></div>
-        <h3>現場フリーランスの実務メモ</h3>
-        <p>見積書・請求書の発行、取引先ごとの入金サイクル、源泉徴収の扱いなど、日々の経理で実際に困ったことと解決策のメモです。</p>
-        <a class="more" href="{{ "/articles/" | relURL }}">記事一覧へ</a>
-      </div>
+      {{ end }}
+      {{ end }}
     </div>
   </section>
 
   <section class="block">
-    <div class="sec-head"><span class="no">No.03</span><h2>会計ソフト早見表</h2><span class="en">QUICK COMPARE</span></div>
+    <div class="sec-head"><span class="no">No.04</span><h2>会計ソフト早見表</h2><span class="en">QUICK COMPARE</span></div>
     <div class="table-scroll">
       <table class="compare">
         <thead>

@@ -1,6 +1,13 @@
 {{ define "main" }}
 <main class="wrap">
 <article class="post">
+  {{ if eq .Section "articles" }}
+  <nav class="crumbs">
+    <a href="{{ "/" | relURL }}">ホーム</a>
+    {{ with .GetTerms "categories" }}{{ with index . 0 }}<span>›</span><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}
+    <span>›</span><span class="cur">{{ .Title }}</span>
+  </nav>
+  {{ end }}
   <h1>{{ .Title }}</h1>
   <p class="post-meta">
     {{ if not .Date.IsZero }}<span>{{ .Date.Format "2006年1月2日" }}</span>{{ end }}
@@ -16,6 +23,12 @@
   {{ end }}
   {{ .Content }}
 
+  {{ with .GetTerms "tags" }}
+  <div class="post-tags">
+    {{ range . }}<a class="tagchip" href="{{ .RelPermalink }}">#{{ .Title }}</a>{{ end }}
+  </div>
+  {{ end }}
+
   <div class="author-box">
     <span class="avatar">梶</span>
     <div>
@@ -25,18 +38,21 @@
     </div>
   </div>
 
-  {{ $related := where (where .Site.RegularPages "Section" "articles") "RelPermalink" "ne" .RelPermalink }}
+  {{ $related := slice }}
+  {{ with .GetTerms "categories" }}
+    {{ $cat := index . 0 }}
+    {{ $related = where $cat.Pages "RelPermalink" "ne" $.RelPermalink }}
+  {{ end }}
+  {{ if lt (len $related) 3 }}
+    {{ $related = first 4 (where (where .Site.RegularPages "Section" "articles") "RelPermalink" "ne" .RelPermalink) }}
+  {{ else }}
+    {{ $related = first 4 $related }}
+  {{ end }}
   {{ with $related }}
   <div class="related">
     <p>あわせて読みたい</p>
     <div class="cards">
-      {{ range first 3 . }}
-      <div class="card">
-        <div class="meta"><span class="tag">{{ .Params.tag | default "記事" }}</span><time>{{ .Date.Format "2006.01.02" }}</time></div>
-        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-        <p>{{ .Params.summary }}</p>
-      </div>
-      {{ end }}
+      {{ range . }}{{ partial "card.html" . }}{{ end }}
     </div>
   </div>
   {{ end }}

@@ -2,11 +2,12 @@
 title: "freeeはAIエージェント「Muse」で自動化できる？個人事業主の実践メモ"
 description: "個人事業主がAIエージェントのClaude（Muse）にfreeeの見積書・請求書の下書き作成や入金チェックを任せている実践記録。自動化できる作業と、送信・支払いなど人間が握るべき判断の線引き、注意点を正直にまとめます。"
 date: 2026-11-01
-tag: "実践"
 summary: "Museにfreeeの作業を任せている実践メモ。できること・できないこと・線引きを正直に書きます。"
-authorline: "aoiro-note 編集部（運営者：個人事業主として会計freeeを実務利用中）"
+authorline: "梶山 翔悟"
 disclosure: "広告：本記事にはアフィリエイトリンクが含まれます。リンク先の公式サイトで申込が成立した場合、当サイトが報酬を受け取ることがあります。本記事は運営者の実務記録であり、税務判断については税務署または税理士にご確認ください。"
 toc: true
+categories: ["software"]
+tags: ["freee"]
 ---
 
 <div class="conclusion">

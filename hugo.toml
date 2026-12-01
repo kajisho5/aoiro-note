@@ -4,12 +4,23 @@ title = "aoiro-note"
 hasCJKLanguage = true
 enableRobotsTXT = false # static/robots.txt を使用
 
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+
 [params]
   description = "個人事業主・フリーランスのための青色申告とクラウド会計ソフト（freee／マネーフォワード／弥生）の実務メモ。"
   tagline = "青色申告と会計ソフトの実務メモ"
   author = "梶山 翔悟"
   authorRole = "SEVENTHWELL／個人事業主"
   authorBio = "イベント現場の映像・配信オペレーションを本業とするフリーランス。個人事業の経理・確定申告には会計freeeを利用中。日々の実務で困ったことと解決策を、このサイトにメモしています。"
+  [params.categories]
+    keihi = "経費の付け方"
+    kojo = "控除"
+    shinkoku = "確定申告の手順"
+    kaigyo = "開業・事業運営"
+    zeikin = "税金と社会保険"
+    software = "会計ソフトと帳簿"
 
 [markup]
   [markup.goldmark]

@@ -1,0 +1,9 @@
+<div class="card">
+  <div class="meta">
+    {{ with .GetTerms "categories" }}{{ with index . 0 }}<a class="tag cat-{{ .Data.Term }}" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ else }}<span class="tag">記事</span>{{ end }}
+    <span class="meta-r"><time>{{ .Date.Format "2006.01.02" }}</time>・約{{ .ReadingTime }}分</span>
+  </div>
+  <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  <p>{{ .Params.summary }}</p>
+  <a class="more" href="{{ .RelPermalink }}">続きを読む</a>
+</div>
