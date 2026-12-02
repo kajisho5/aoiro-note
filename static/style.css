@@ -153,3 +153,39 @@ a.tag{text-decoration:none}
 .more-row{margin-top:16px;font-size:14.5px}
 .list-desc{color:var(--z500);font-size:14.5px;margin:0 0 18px;line-height:1.8}
 .cat-box p{flex:1}
+
+/* 3社比較コンポーネント */
+article.post table.cmp{border-collapse:collapse;width:100%;min-width:680px;font-size:14px;margin:0}
+article.post table.cmp th,article.post table.cmp td{border:none;border-bottom:1px solid var(--z100);padding:11px 14px;text-align:left;vertical-align:top}
+article.post table.cmp thead th{background:var(--z50);border-bottom:2px solid var(--z900);width:26%}
+article.post table.cmp thead th.cmp-item{background:#fff;width:22%;color:var(--z400);font-size:12.5px;font-weight:600}
+article.post table.cmp tbody th{background:#fff;width:22%;white-space:nowrap;color:var(--z700);font-weight:600}
+article.post table.cmp tbody tr:nth-child(even) td{background:var(--z50)}
+article.post table.cmp tbody tr:last-child th,article.post table.cmp tbody tr:last-child td{border-bottom:none}
+article.post table.cmp tr.hl th,article.post table.cmp tr.hl td{background:var(--accent-pale);font-weight:600;color:var(--z900)}
+.cmp-name{font-size:15.5px;font-weight:800;color:var(--z900);line-height:1.45}
+.cmp-fit{margin:5px 0 0;font-size:12px;line-height:1.6;color:var(--z500);font-weight:500;border-left:3px solid var(--accent);padding-left:8px}
+.cmp .ok{color:var(--accent-dark);font-weight:700}
+
+/* 節税シミュレーター */
+.sim-box{border:1px solid var(--z200);border-radius:12px;padding:20px 22px;background:#fff;box-shadow:var(--shadow-sm);margin:20px 0}
+.sim-box .sim-title{font-weight:700;font-size:16px;margin:0 0 4px}
+.sim-box .sim-lead{font-size:13.5px;color:var(--z500);margin:0 0 16px}
+.sim-field{margin-bottom:16px}
+.sim-field label,.sim-field .sim-label{display:block;font-size:13.5px;font-weight:600;color:var(--z700);margin-bottom:6px}
+.sim-yen{display:flex;align-items:center;gap:8px}
+.sim-yen input{width:160px;padding:9px 12px;font-size:16px;border:1px solid var(--z300);border-radius:8px;font-family:var(--sans);color:var(--ink)}
+.sim-yen input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.sim-yen .unit{font-size:14px;color:var(--z500)}
+.sim-radios{display:flex;gap:8px;flex-wrap:wrap}
+.sim-radios label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--z300);border-radius:999px;
+  padding:6px 14px;font-size:13.5px;font-weight:500;color:var(--z700);cursor:pointer;margin:0;background:#fff}
+.sim-radios label:has(input:checked){background:var(--z900);color:#fff;border-color:var(--z900)}
+.sim-radios input{accent-color:var(--accent);margin:0}
+.sim-result{background:var(--accent-pale);border:1px solid #dbeafe;border-radius:10px;padding:16px 18px;margin-top:18px}
+.sim-result .sim-total{font-size:15px;color:var(--z700);margin:0}
+.sim-result .sim-total strong{font-size:23px;color:var(--accent-dark);letter-spacing:-.01em}
+.sim-result dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:13.5px}
+.sim-result dt{color:var(--z500)}
+.sim-result dd{margin:0;font-weight:600;color:var(--z900)}
+.sim-box .sim-note{font-size:12px;color:var(--z400);margin:12px 0 0;line-height:1.7}

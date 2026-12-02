@@ -1,0 +1,83 @@
+<div class="sim-box">
+  <p class="sim-title">節税額シミュレーター（青色申告65万円控除）</p>
+  <p class="sim-lead">事業所得と今の申告区分を入れると、青色申告特別控除65万円に切り替えた場合に税金がどれくらい軽くなるか、目安を計算します。</p>
+  <div class="sim-field">
+    <label for="sim-income-{{ .Ordinal }}">事業所得（特別控除を引く前）</label>
+    <div class="sim-yen">
+      <input type="number" class="sim-income" id="sim-income-{{ .Ordinal }}" value="300" min="0" step="10" inputmode="numeric">
+      <span class="unit">万円</span>
+    </div>
+  </div>
+  <div class="sim-field">
+    <span class="sim-label">今の申告区分</span>
+    <div class="sim-radios">
+      <label><input type="radio" class="sim-kubun" name="sim-kubun-{{ .Ordinal }}" value="650000" checked>白色申告</label>
+      <label><input type="radio" class="sim-kubun" name="sim-kubun-{{ .Ordinal }}" value="550000">青色（10万円控除）</label>
+      <label><input type="radio" class="sim-kubun" name="sim-kubun-{{ .Ordinal }}" value="100000">青色（55万円控除）</label>
+    </div>
+  </div>
+  <div class="sim-result">
+    <p class="sim-total">65万円控除に切り替えると、年間の税金は <strong class="sim-total-val">―</strong> 軽くなる目安です。</p>
+    <dl>
+      <dt>所得税（復興特別所得税を含む）</dt><dd class="sim-inc-val">―</dd>
+      <dt>住民税</dt><dd class="sim-res-val">―</dd>
+    </dl>
+  </div>
+  <p class="sim-note">計算の前提：所得税は累進税率表、住民税は所得割10％として計算し、他の控除（基礎控除・社会保険料控除など）を「なし」と仮定した場合と「合計約100万円」と仮定した場合の2パターンで幅を持たせています。あくまで目安であり、実際の税額は他の所得・控除の状況によって変わります。個別の判断については税務署または税理士にご確認ください。</p>
+</div>
+<script>
+(function () {
+  var boxes = document.querySelectorAll(".sim-box:not([data-init])");
+  boxes.forEach(function (box) {
+    box.setAttribute("data-init", "1");
+    var incomeEl = box.querySelector(".sim-income");
+    var totalEl = box.querySelector(".sim-total-val");
+    var incEl = box.querySelector(".sim-inc-val");
+    var resEl = box.querySelector(".sim-res-val");
+    // 所得税の速算表（税率・控除額）
+    var BRACKETS = [
+      [1950000, 0.05, 0], [3300000, 0.10, 97500], [6950000, 0.20, 427500],
+      [9000000, 0.23, 636000], [18000000, 0.33, 1536000], [40000000, 0.40, 2796000],
+      [Infinity, 0.45, 4796000]
+    ];
+    function incomeTax(taxable) {
+      if (taxable <= 0) return 0;
+      for (var i = 0; i < BRACKETS.length; i++) {
+        if (taxable <= BRACKETS[i][0]) return Math.max(0, Math.floor(taxable * BRACKETS[i][1] - BRACKETS[i][2]));
+      }
+      return 0;
+    }
+    function saving(base, delta) {
+      var reduced = Math.max(0, base - delta);
+      var inc = (incomeTax(base) - incomeTax(reduced)) * 1.021; // 復興特別所得税2.1%
+      var res = (base - reduced) * 0.10; // 住民税所得割10%
+      return { inc: inc, res: res, total: inc + res };
+    }
+    function fmt(v) {
+      return "約" + (Math.floor(v / 100) * 100).toLocaleString("ja-JP") + "円";
+    }
+    function range(lo, hi) {
+      if (Math.floor(lo / 100) === Math.floor(hi / 100)) return fmt(hi);
+      return fmt(lo) + " 〜 " + fmt(hi);
+    }
+    function calc() {
+      var man = parseFloat(incomeEl.value);
+      if (isNaN(man) || man < 0) {
+        totalEl.textContent = "―"; incEl.textContent = "―"; resEl.textContent = "―";
+        return;
+      }
+      var income = man * 10000;
+      var checked = box.querySelector(".sim-kubun:checked");
+      var delta = checked ? parseInt(checked.value, 10) : 650000;
+      var a = saving(income, delta);              // 他の控除なしと仮定
+      var b = saving(Math.max(0, income - 1000000), delta); // 他の控除 約100万円と仮定
+      totalEl.textContent = range(Math.min(a.total, b.total), Math.max(a.total, b.total)).replace(/^約/, "");
+      incEl.textContent = range(Math.min(a.inc, b.inc), Math.max(a.inc, b.inc));
+      resEl.textContent = range(Math.min(a.res, b.res), Math.max(a.res, b.res));
+    }
+    incomeEl.addEventListener("input", calc);
+    box.querySelectorAll(".sim-kubun").forEach(function (r) { r.addEventListener("change", calc); });
+    calc();
+  });
+})();
+</script>

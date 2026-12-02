@@ -21,18 +21,30 @@ tags: ["freee", "マネーフォワード", "弥生"]
 
 ## 3社比較表
 
-| 項目 | freee | マネーフォワード クラウド | 弥生青色申告オンライン |
-|---|---|---|---|
-| 個人向けプラン | スターター／スタンダード／プレミアム | パーソナルミニ／パーソナル／パーソナルプラス | セルフプラン／ベーシックプラン／トータルプラン |
-| 月額料金（目安） | 公式サイトで最新価格を確認 | 公式サイトで最新価格を確認 | 公式サイトで最新価格を確認 |
-| 青色申告65万円控除 | 対応 | 対応 | 対応 |
-| e-Tax（電子申告） | 対応 | 対応 | 対応 |
-| インボイス制度 | 対応（適格請求書の発行・保存） | 対応 | 対応 |
-| 銀行・カード自動連携 | 対応 | 対応（連携先が豊富） | 対応 |
-| レシート撮影・AI読み取り | 対応 | 対応 | 対応 |
-| 見積書・請求書の作成 | 対応（freee請求書） | 対応（MFクラウド請求書） | 対応（Misoca連携等） |
-| 無料体験 | あり | あり | あり（キャンペーンの場合あり） |
-| サポート | メール／チャット（プランにより電話） | メール／チャット（プランにより電話） | 電話／メール／チャット（プランによる） |
+<div class="table-scroll">
+<table class="cmp">
+<thead>
+<tr>
+<th class="cmp-item">項目</th>
+<th><div class="cmp-name">freee</div><p class="cmp-fit">簿記が苦手で、とにかく自動化したい人向け</p></th>
+<th><div class="cmp-name">マネーフォワード クラウド</div><p class="cmp-fit">銀行・カードなど連携先の多さで選びたい人向け</p></th>
+<th><div class="cmp-name">弥生青色申告オンライン</div><p class="cmp-fit">コストを抑えて、シンプルに青色申告を始めたい人向け</p></th>
+</tr>
+</thead>
+<tbody>
+<tr><th>個人向けプラン</th><td>スターター／スタンダード／プレミアム</td><td>パーソナルミニ／パーソナル／パーソナルプラス</td><td>セルフプラン／ベーシックプラン／トータルプラン</td></tr>
+<tr class="hl"><th>月額料金</th><td>公式サイトで最新価格を確認</td><td>公式サイトで最新価格を確認</td><td>公式サイトで最新価格を確認</td></tr>
+<tr><th>青色申告65万円控除</th><td><span class="ok">●</span> 対応</td><td><span class="ok">●</span> 対応</td><td><span class="ok">●</span> 対応</td></tr>
+<tr><th>e-Tax（電子申告）</th><td><span class="ok">●</span> 対応</td><td><span class="ok">●</span> 対応</td><td><span class="ok">●</span> 対応</td></tr>
+<tr><th>インボイス制度</th><td><span class="ok">●</span> 対応（適格請求書の発行・保存）</td><td><span class="ok">●</span> 対応</td><td><span class="ok">●</span> 対応</td></tr>
+<tr><th>銀行・カード自動連携</th><td><span class="ok">●</span> 対応</td><td><span class="ok">●</span> 対応（連携先が豊富）</td><td><span class="ok">●</span> 対応</td></tr>
+<tr><th>レシート撮影・AI読み取り</th><td><span class="ok">●</span> 対応</td><td><span class="ok">●</span> 対応</td><td><span class="ok">●</span> 対応</td></tr>
+<tr><th>見積書・請求書の作成</th><td><span class="ok">●</span> 対応（freee請求書）</td><td><span class="ok">●</span> 対応（MFクラウド請求書）</td><td><span class="ok">●</span> 対応（Misoca連携等）</td></tr>
+<tr><th>無料体験</th><td>あり</td><td>あり</td><td>あり（キャンペーンの場合あり）</td></tr>
+<tr><th>サポート</th><td>メール／チャット（プランにより電話）</td><td>メール／チャット（プランにより電話）</td><td>電話／メール／チャット（プランによる）</td></tr>
+</tbody>
+</table>
+</div>
 
 <p class="note">※ 機能対応は各社公式情報に基づく一般的な内容です。プランによって使える機能が異なるため、詳細は公式サイトでご確認ください。料金は改定が多いため金額を断定せず、申込前に公式サイトでご確認ください。</p>
 
