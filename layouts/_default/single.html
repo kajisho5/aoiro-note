@@ -1,63 +1,40 @@
 {{ define "main" }}
-<main class="wrap">
-<article class="post">
-  {{ if eq .Section "articles" }}
-  <nav class="crumbs">
-    <a href="{{ "/" | relURL }}">ホーム</a>
-    {{ with .GetTerms "categories" }}{{ with index . 0 }}<span>›</span><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}
-    <span>›</span><span class="cur">{{ .Title }}</span>
-  </nav>
-  {{ end }}
-  <h1>{{ .Title }}</h1>
-  <p class="post-meta">
-    {{ if not .Date.IsZero }}<span>{{ .Date.Format "2006年1月2日" }}</span>{{ end }}
-    {{ with .Params.authorline }}<span>{{ . }}</span>{{ end }}
-    <span>読了目安：約{{ .ReadingTime }}分</span>
-  </p>
-  {{ with .Params.disclosure }}<div class="ad-disclosure">{{ . }}</div>{{ end }}
-  {{ if .Params.toc }}
-  <div class="toc">
-    <p>目次</p>
-    {{ .TableOfContents }}
-  </div>
-  {{ end }}
-  {{ .Content }}
-
-  {{ partial "cta.html" . }}
-
-  {{ with .GetTerms "tags" }}
-  <div class="post-tags">
-    {{ range . }}<a class="tagchip" href="{{ .RelPermalink }}">#{{ .Title }}</a>{{ end }}
-  </div>
-  {{ end }}
-
-  <div class="author-box">
-    <span class="avatar">梶</span>
-    <div>
-      <div class="who">この記事を書いた人</div>
-      <div class="name">{{ .Site.Params.author }}</div>
+{{ $isArticle := eq .Section "articles" }}
+{{ $cat := false }}{{ $key := "" }}{{ with .GetTerms "categories" }}{{ $cat = index . 0 }}{{ $key = $cat.Data.Term }}{{ end }}
+{{ if $isArticle }}{{ partial "belt.html" (dict "current" $key) }}{{ end }}
+{{ $toc := and .Params.toc (in .TableOfContents "<li>") }}
+<main id="main" class="art{{ if not $toc }} plain{{ end }}">
+  <article>
+    <h1>{{ .Title }}</h1>
+    {{ if $isArticle }}
+    <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006年1月2日" }}</time>{{ if gt .Lastmod .Date }}<span><time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2006年1月2日" }}</time>更新</span>{{ end }}<span>{{ .ReadingTime }}分で読めます</span>{{ with .Params.disclosure | default .Site.Params.disclosure }}<a href="#ad-note">広告を含みます</a>{{ end }}</p>
+    {{ end }}
+    {{ if $toc }}<details class="toc sp"><summary>目次</summary>{{ .TableOfContents }}</details>{{ end }}
+    <div class="body">{{ .Content }}</div>
+    {{ if $isArticle }}
+    {{ partial "cta.html" . }}
+    {{ with $cat }}
+      {{ $all := where .Pages "Section" "articles" }}
+      {{ $at := 0 }}{{ range $i, $p := $all }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $at = $i }}{{ end }}{{ end }}
+      {{/* 同じ分類の、この記事の次から4本。最後まで来たら先頭に戻る */}}
+      {{ $next := first 4 (after (add $at 1) ($all | append (first $at $all))) }}
+      {{ with $next }}
+    <section class="next">
+      <h2>{{ $cat.Title }}の続き</h2>
+      <ul class="pick">{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+      <a class="all" href="{{ $cat.RelPermalink }}">{{ $cat.Title }}の{{ len $all }}本を見る</a>
+    </section>
+      {{ end }}
+    {{ end }}
+    {{ with .GetTerms "tags" }}<p class="tags"><span>関連する話題</span>{{ range . }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</p>{{ end }}
+    <section class="by">
+      <h2>この記事を書いた人</h2>
+      <p><a href="{{ "/about/" | relURL }}">{{ .Site.Params.author }}</a></p>
       <p>{{ .Site.Params.authorBio }}</p>
-    </div>
-  </div>
-
-  {{ $related := slice }}
-  {{ with .GetTerms "categories" }}
-    {{ $cat := index . 0 }}
-    {{ $related = where $cat.Pages "RelPermalink" "ne" $.RelPermalink }}
-  {{ end }}
-  {{ if lt (len $related) 3 }}
-    {{ $related = first 4 (where (where .Site.RegularPages "Section" "articles") "RelPermalink" "ne" .RelPermalink) }}
-  {{ else }}
-    {{ $related = first 4 $related }}
-  {{ end }}
-  {{ with $related }}
-  <div class="related">
-    <p>あわせて読みたい</p>
-    <div class="cards">
-      {{ range . }}{{ partial "card.html" . }}{{ end }}
-    </div>
-  </div>
-  {{ end }}
-</article>
+      {{ with .Params.disclosure | default .Site.Params.disclosure }}<p class="fine" id="ad-note">{{ . }}</p>{{ end }}
+    </section>
+    {{ end }}
+  </article>
+  {{ if $toc }}<aside class="rail pc" aria-label="目次"><p>目次</p>{{ .TableOfContents }}</aside>{{ end }}
 </main>
 {{ end }}

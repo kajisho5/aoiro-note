@@ -1,0 +1,28 @@
+{{ define "main" }}
+{{ $all := where .Site.RegularPages "Section" "articles" }}
+{{ partial "belt.html" (dict "current" "" "anchors" true) }}
+<main id="main" class="w index">
+  <header>
+    <h1>{{ .Title }}</h1>
+    <p>{{ len $all }}本の記事を、お金の流れの順に並べています。</p>
+    {{ partial "search.html" . }}
+  </header>
+  {{ $shown := slice }}
+  {{ range hugo.Data.flow }}
+  {{ $key := .key }}
+  {{ with $.Site.GetPage (printf "/categories/%s" .key) }}
+  {{ $pages := where .Pages "Section" "articles" }}{{ $shown = $shown | append $pages }}
+  <section id="{{ $key }}" class="k-{{ $key }}">
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a><small>{{ len $pages }}本</small></h2>
+    <ul>{{ range $pages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+  </section>
+  {{ end }}
+  {{ end }}
+  {{ with complement $shown $all }}
+  <section id="other" class="k-other">
+    <h2>そのほか<small>{{ len . }}本</small></h2>
+    <ul>{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+  </section>
+  {{ end }}
+</main>
+{{ end }}

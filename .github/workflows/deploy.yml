@@ -1,0 +1,22 @@
+# mainは本番（aoiro-note.com）へ、ほかのブランチは確認用のURLへ公開する。
+# 鍵は kajisho5/tower が用意し、このリポのSecretsに入れて定期的に作り直す。
+name: deploy
+on:
+  push:
+  workflow_dispatch:
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+  deployments: write
+jobs:
+  deploy:
+    uses: kajisho5/tower/.github/workflows/deploy-pages.yml@main
+    with:
+      project-name: aoiro-note
+      directory: public
+      build-command: tools/build.sh
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

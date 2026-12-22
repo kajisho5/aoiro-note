@@ -1,0 +1,5 @@
+{{- /* お金の流れの帯。引数: current（分類のキー）, anchors（true ならページ内へ移動） */ -}}
+{{- $c := .current }}{{ $a := .anchors -}}
+<nav class="belt" aria-label="お金の流れの順に見る">
+  {{ range hugo.Data.flow }}<a href="{{ if $a }}#{{ .key }}{{ else }}{{ printf "/categories/%s/" .key | relURL }}{{ end }}"{{ if eq .key $c }} aria-current="true"{{ end }}><span>{{ .belt }}</span></a>{{ end }}
+</nav>

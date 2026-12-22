@@ -1,13 +1,11 @@
 {{ define "main" }}
-<main class="wrap">
-  <section class="block">
-    <div class="sec-head"><span class="no">List</span><h2>{{ .Title }}</h2><span class="en">ARTICLES</span></div>
-    {{ with .Description }}<p class="list-desc">{{ . }}</p>{{ end }}
-    <div class="cards">
-      {{ range .Pages }}
-      {{ partial "card.html" . }}
-      {{ end }}
-    </div>
-  </section>
+{{ $key := "" }}{{ if eq .Data.Plural "categories" }}{{ $key = .Data.Term }}{{ end }}
+{{ partial "belt.html" (dict "current" $key) }}
+<main id="main" class="w listing">
+  <header>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+  </header>
+  {{ partial "rows.html" .Pages }}
 </main>
 {{ end }}

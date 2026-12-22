@@ -1,0 +1,2 @@
+{{- /* 題名と要約を並べた記事の一覧。引数: ページの配列 */ -}}
+<ul class="rows">{{ range . }}<li><a href="{{ .RelPermalink }}"><b>{{ .Title }}</b>{{ with .Params.summary }}<span>{{ . }}</span>{{ end }}</a></li>{{ end }}</ul>

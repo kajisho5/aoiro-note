@@ -1,0 +1,26 @@
+# お金の流れの順に並べた分類。トップ、記事上部の帯、記事一覧で使う
+# key: content/categories/ のフォルダ名  belt: 帯に出す短い名前  heading: トップの見出し  picks: トップに出す記事
+- key: kaigyo
+  belt: 売上をつくる
+  heading: 売上をつくる
+  picks: [kaigyo-todoke-guide, invoice-toroku-handan, seikyusho-kakikata, kakaku-neage]
+- key: software
+  belt: 記録
+  heading: 記録する
+  picks: [freee-muse-automation, jidou-shiwake-rules, shiwake-rei, denchoho]
+- key: keihi
+  belt: 経費
+  heading: 経費
+  picks: [keihi-handan, kaji-anbun, genka-shokyakku]
+- key: kojo
+  belt: 控除
+  heading: 控除
+  picks: [kojo-ichiran, iryo-hi-kojo, shakai-hoken-kojo]
+- key: zeikin
+  belt: 税金
+  heading: 税金と社会保険
+  picks: [kokuho, juminzei, yotei-nozei]
+- key: shinkoku
+  belt: 申告
+  heading: 申告する
+  picks: [kakutei-shinkoku-flow, etax-hajimekata, aoiro-kessansho, shinkoku-daiichi]

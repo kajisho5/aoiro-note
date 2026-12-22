@@ -1,0 +1,22 @@
+{{- /* 検索エンジンに記事の種類、日付、書いた人、置き場所を伝える構造化データ。引数: page, image, desc */ -}}
+{{- $p := .page }}{{ $site := $p.Site }}
+{{- $home := $site.BaseURL }}
+{{- $org := dict "@type" "Organization" "@id" (printf "%s#org" $home) "name" $site.Title "url" $home "logo" (dict "@type" "ImageObject" "url" ("apple-touch-icon.png" | absURL) "width" 180 "height" 180) }}
+{{- $graph := slice }}
+{{- if $p.IsHome }}
+  {{- $graph = slice $org (dict "@type" "WebSite" "@id" (printf "%s#site" $home) "name" $site.Title "url" $home "inLanguage" "ja" "description" .desc "publisher" (dict "@id" (printf "%s#org" $home))) }}
+{{- else }}
+  {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "トップ" "item" $home) }}
+  {{- if and (eq $p.Section "articles") $p.IsPage }}
+    {{- with $p.GetTerms "categories" }}{{ with index . 0 }}{{ $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink) }}{{ end }}{{ end }}
+    {{- $graph = $graph | append $org (dict
+      "@type" "Article" "headline" $p.Title "description" .desc "image" (slice .image)
+      "datePublished" ($p.Date.Format "2006-01-02T15:04:05-07:00") "dateModified" ($p.Lastmod.Format "2006-01-02T15:04:05-07:00")
+      "inLanguage" "ja" "mainEntityOfPage" $p.Permalink
+      "author" (dict "@type" "Person" "name" $site.Params.author "url" ("/about/" | absURL))
+      "publisher" (dict "@id" (printf "%s#org" $home))) }}
+  {{- end }}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" $p.Title "item" $p.Permalink) }}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $crumbs) }}
+{{- end -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

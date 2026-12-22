@@ -1,0 +1,8 @@
+/public/
+/resources/
+/.hugo_build.lock
+/.venv/
+# tools/prepare.py が公開のたびに作るファイル
+/assets/gen/
+/static/ogp/
+__pycache__/

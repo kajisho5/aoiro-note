@@ -1,0 +1,8 @@
+<footer class="foot">
+  <div class="w">
+    <a class="logo" href="{{ "/" | relURL }}" aria-label="{{ .Site.Title }} トップ">{{ partial "logo.html" true }}</a>
+    <nav aria-label="サイト情報"><a href="{{ "/about/" | relURL }}">運営者情報</a><a href="{{ "/privacy/" | relURL }}">プライバシーポリシー</a><a href="{{ "/contact/" | relURL }}">お問い合わせ</a><a href="{{ "/articles/" | relURL }}">記事一覧</a></nav>
+    <p>当サイトはアフィリエイトプログラムを利用しています。記事内のリンク経由で申込があった場合、運営者が報酬を受け取ることがあります。</p>
+    <p>&copy; {{ now.Format "2006" }} {{ .Site.Title }}　運営：{{ .Site.Params.author }}</p>
+  </div>
+</footer>

@@ -1,71 +1,74 @@
 {{ define "main" }}
-<div class="hero">
-    <div class="wrap">
-    <span class="kicker">個人事業主の経理ノート</span>
-    <h1>青色申告と会計ソフト選びで、<br><span class="hl">遠回りしない</span>ための実務メモ。</h1>
-    <p class="lead">運営者自身が個人事業主として、実際にクラウド会計ソフトで請求・経費・確定申告を回しています。その実体験をもとに、ソフトの比較と青色申告の手順をまとめました。</p>
-    <a class="btn" href="{{ "/articles/freee-mf-yayoi-hikaku/" | relURL }}">会計ソフト3社比較を見る</a>
-    <a class="btn sub" href="{{ "/articles/aoiro-shinkoku-guide/" | relURL }}">青色申告ガイド</a>
-    <div class="byline">
-      <span class="avatar">梶</span>
-      <span>書いている人：{{ .Site.Params.author }}（{{ .Site.Params.authorRole }}）</span>
-    </div>
+{{ $all := where .Site.RegularPages "Section" "articles" }}
+{{ $step := dict }}{{ $n := dict }}
+{{ range hugo.Data.flow }}{{ $k := .key }}{{ $step = merge $step (dict $k .) }}{{ $n = merge $n (dict $k 0) }}{{ with $.Site.GetPage (printf "/categories/%s" $k) }}{{ $n = merge $n (dict $k (len .Pages)) }}{{ end }}{{ end }}
+{{ $season := index hugo.Data.season (printf "%d" (int now.Month)) }}
+<main id="main">
+<section class="hero">
+  {{ partial "flow-pc.html" . }}
+  <div class="say">
+    <h1>売上は、<br>どこで減る？</h1>
+    <p>経費、税金、社会保険。お金が減る場所ごとに、個人事業主の実務メモを{{ len $all }}本並べました。</p>
+    {{ partial "search.html" . }}
   </div>
-</div>
-
-<main class="wrap">
-  <section class="block">
-    <div class="sec-head"><span class="no">No.01</span><h2>新着記事</h2><span class="en">ARTICLES</span></div>
-    <div class="cards">
-      {{ range first 9 (where .Site.RegularPages "Section" "articles") }}
-      {{ partial "card.html" . }}
-      {{ end }}
+  <p class="tag">手元に残るお金</p><p class="tag t2">控除で残った分</p>
+  <div class="sp fall"><div>{{ partial "flow-sp.html" . }}
+    <a class="m1" href="{{ "/categories/keihi/" | relURL }}"><b>経費</b>{{ index $n "keihi" }}本</a>
+    <a class="m2" href="{{ "/categories/zeikin/" | relURL }}"><b>税金と<br>社会保険</b>{{ index $n "zeikin" }}本</a>
+    <a class="m3" href="{{ "/categories/kojo/" | relURL }}"><b>控除</b>{{ index $n "kojo" }}本<br>点線は、控除がない場合の税金</a>
+    <span class="m4">手元に<br>残るお金</span>
+  </div></div>
+  <div class="cols">
+    <div class="c0">
+      <h2>{{ $season.heading }}</h2>
+      {{ partial "pick.html" (dict "slugs" $season.picks) }}
     </div>
-    <p class="more-row"><a href="{{ "/articles/" | relURL }}">→ 記事一覧（全記事）をみる</a></p>
-  </section>
-
-  <section class="block">
-    <div class="sec-head"><span class="no">No.02</span><h2>まず読んでほしい記事</h2><span class="en">FEATURED</span></div>
-    <div class="cards">
-      {{ range slice "freee-mf-yayoi-hikaku" "aoiro-shinkoku-guide" "kaigyo-todoke-guide" "keihi-kihon" }}
-      {{ with $.Site.GetPage (printf "/articles/%s" .) }}{{ partial "card.html" . }}{{ end }}
-      {{ end }}
+    {{ range slice (dict "c" "c1" "k" "keihi") (dict "c" "c2" "k" "zeikin") (dict "c" "c3" "k" "kojo") }}
+    {{ $s := index $step .k }}
+    <div class="{{ .c }}">
+      <h2><a href="{{ printf "/categories/%s/" .k | relURL }}">{{ $s.heading }}<small>{{ index $n .k }}本</small></a></h2>
+      {{ if eq .k "kojo" }}<p>点線までが、控除がないときの税金。使えるものを知っているほど、手元に残ります。</p>{{ end }}
+      {{ partial "pick.html" (dict "slugs" $s.picks) }}
     </div>
-  </section>
+    {{ end }}
+  </div>
+</section>
 
-  <section class="block">
-    <div class="sec-head"><span class="no">No.03</span><h2>カテゴリから探す</h2><span class="en">CATEGORIES</span></div>
-    <div class="cards">
-      {{ range $slug, $name := .Site.Params.categories }}
-      {{ with $.Site.GetPage (printf "/categories/%s" $slug) }}
-      <div class="card cat-box">
-        <div class="meta"><span class="tag cat-{{ $slug }}">{{ $name }}</span><span class="meta-r">{{ len .Pages }}記事</span></div>
-        <p>{{ .Description }}</p>
-        <a class="more" href="{{ .RelPermalink }}">{{ $name }}の記事一覧へ</a>
-      </div>
-      {{ end }}
-      {{ end }}
-    </div>
-  </section>
+<section class="soft">
+  <div class="w">
+    <h2>会計ソフトは、何を優先するかで選ぶ</h2>
+    {{ $cmp := "/articles/freee-mf-yayoi-hikaku/" | relURL }}
+    <ul>
+      <li><a href="{{ $cmp }}"><span>簿記が苦手。自動化したい</span><b>freee</b></a></li>
+      <li><a href="{{ $cmp }}"><span>口座やカードの連携が多い</span><b>マネーフォワード</b></a></li>
+      <li><a href="{{ $cmp }}"><span>まず費用を抑えたい</span><b>弥生</b></a></li>
+    </ul>
+    <p>どれも青色申告の65万円控除とe-Taxに対応しています。<a href="{{ $cmp }}">3社の比較表を見る</a></p>
+  </div>
+</section>
 
-  <section class="block">
-    <div class="sec-head"><span class="no">No.04</span><h2>会計ソフト早見表</h2><span class="en">QUICK COMPARE</span></div>
-    <div class="table-scroll">
-      <table class="compare">
-        <thead>
-          <tr><th></th><th>freee</th><th>マネーフォワード クラウド</th><th>弥生青色申告オンライン</th></tr>
-        </thead>
-        <tbody>
-          <tr><th>向いている人</th><td>簿記に慣れていない人・自動化重視</td><td>金融連携の数が多い人・他サービス併用</td><td>コストを抑えたい人・老舗の安心感</td></tr>
-          <tr><th>青色申告65万円控除</th><td class="ok">対応</td><td class="ok">対応</td><td class="ok">対応</td></tr>
-          <tr><th>e-Tax申告</th><td class="ok">対応</td><td class="ok">対応</td><td class="ok">対応</td></tr>
-          <tr><th>インボイス制度</th><td class="ok">対応</td><td class="ok">対応</td><td class="ok">対応</td></tr>
-          <tr><th>料金</th><td colspan="3">料金プランは変更が多いため、各公式サイトで最新価格を確認してください（詳細は比較記事へ）</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note">※ 本ページには広告（アフィリエイトリンク）が含まれます。料金・機能は各社の公式情報に基づき、定期的に見直します。</p>
-    <p><a href="{{ "/articles/freee-mf-yayoi-hikaku/" | relURL }}">→ 3社の詳しい比較と「タイプ別のおすすめ」を見る</a></p>
-  </section>
+<section class="w rest">
+  {{ range slice "kaigyo" "software" "shinkoku" }}
+  {{ $s := index $step . }}{{ $count := index $n . }}
+  <div>
+    <h2>{{ $s.heading }}</h2>
+    {{ partial "pick.html" (dict "slugs" $s.picks) }}
+    {{ with $.Site.GetPage (printf "/categories/%s" .) }}<a class="all" href="{{ .RelPermalink }}">{{ .Title }}の{{ $count }}本を見る</a>{{ end }}
+  </div>
+  {{ end }}
+</section>
+
+<section class="w new">
+  <h2>新しい記事</h2>
+  <ul>{{ range first 6 $all }}<li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "1月2日" }}</time><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+  <a class="all" href="{{ "/articles/" | relURL }}">{{ len $all }}本すべての一覧</a>
+</section>
+
+<section class="who w">
+  <h2>書いている人も、個人事業主です</h2>
+  <p>本業はイベント現場の映像・配信。自分の請求、経費、確定申告をクラウド会計で回しながら、困ったことと解決したことを書いています。</p>
+  {{ with .Site.GetPage "/articles/freee-muse-automation" }}<p class="exp"><a href="{{ .RelPermalink }}">経理をAIに任せて分かった、できることとできないこと</a></p>{{ end }}
+  <a class="all" href="{{ "/about/" | relURL }}">運営者情報</a>
+</section>
 </main>
 {{ end }}
