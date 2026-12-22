@@ -1,2 +1,4 @@
-{{- /* ロゴ。引数: 白いロゴを使うなら true */ -}}
-{{- with resources.Get (cond . "logo/lockup-white.svg" "logo/lockup.svg") | fingerprint }}<img src="{{ .RelPermalink }}" width="210" height="46" alt="">{{ end -}}
+{{- /* ロゴ。引数: いつも白いロゴを使うなら true。それ以外は、端末がダークモードのときだけ白いロゴにする */ -}}
+{{- $white := resources.Get "logo/lockup-white.svg" | fingerprint -}}{{- $color := resources.Get "logo/lockup.svg" | fingerprint -}}
+{{- if . }}<img src="{{ $white.RelPermalink }}" width="210" height="46" alt="">
+{{- else }}<picture><source srcset="{{ $white.RelPermalink }}" media="(prefers-color-scheme: dark)"><img src="{{ $color.RelPermalink }}" width="210" height="46" alt=""></picture>{{ end -}}
