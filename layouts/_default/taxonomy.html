@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{ $key := "" }}{{ if eq .Data.Plural "categories" }}{{ $key = .Data.Term }}{{ end }}
+{{ partial "belt.html" (dict "current" $key) }}
+<main id="main" class="w listing">
+  <header>
+    <h1>{{ .Title }}</h1>
+    <p>{{ with .Description }}{{ . }}{{ else }}{{ .Title }}に関する記事です。{{ end }}</p>
+  </header>
+  {{ partial "rows.html" .Pages }}
+</main>
+{{ end }}

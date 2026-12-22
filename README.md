@@ -1,38 +1,29 @@
-# aoiro-note（Hugo版）— 運用メモ
+# aoiro-note — 運用メモ
 
 ドメイン: aoiro-note.com（Cloudflare Registrar）
-形態: Hugo 静的サイト。記事は Markdown、見た目は layouts + static/style.css。
-プレーン版（../aoiro-note/）は移植元の参考として残してある。
+形態: Hugo 静的サイト。記事は Markdown、見た目は layouts + assets/css/main.css。
 
 ## 構成
 - `hugo.toml` — サイト設定（タイトル、メニュー、Markdown設定）
-- `layouts/` — テンプレート（baseof=共通枠、index=トップ、single=記事、list=一覧）
-- `static/style.css` — デザインはこの1ファイル。色は先頭の :root 変数で変更可
-- `content/articles/*.md` — 記事（比較記事、青色申告ガイド）
-- `content/about.md` / `content/privacy.md` — 固定ページ
-- `public/` — ビルド結果（検証用に同梱。編集するのは content と layouts のほう）
+- `content/articles/*.md` — 記事。`content/about.md` などは固定ページ
+- `data/` — 分類の並び順、トップに出す記事、月ごとの「いまやること」
+- `layouts/`、`assets/` — テンプレート、CSS、検索、書体、ロゴ
+- `tools/` — 公開前の準備（書体、共有画像）と確認
 
-## ローカル確認
+記事の書き方と守る決まりは [AGENTS.md](AGENTS.md)、見た目の決まりは [DESIGN.md](DESIGN.md) にある。
+
+## 手元で確認する
 ```
-hugo server   # http://localhost:1313 でプレビュー
-hugo          # public/ に書き出し
+tools/build.sh            # 本番と同じ手順で public/ に書き出し、公開前の確認まで行う
+.venv/bin/hugo server     # http://localhost:1313 でプレビュー（1回 build.sh を動かした後）
 ```
+必要なもの：Python 3.10以降。Hugoなどのツールは `tools/requirements.txt` のバージョンが自動で入る。
 
-## 公開手順（Cloudflare Pages・推奨はGit連携）
-1. このフォルダを GitHub リポジトリに入れる
-2. Cloudflare ダッシュボード → Workers & Pages → Create → Pages → Connect to Git
-3. Build settings: Framework preset = Hugo / Build command = `hugo` / Output = `public`
-   - 環境変数 HUGO_VERSION = 0.152.2 を指定（ビルドに使った版と合わせる）
-4. Custom domains → aoiro-note.com を追加
-5. Google Search Console に登録（sitemap.xml は自動生成される）
+## 公開手順
+mainにpushすると、GitHub Actionsが自動でCloudflare Pagesに公開する。Cloudflareへの直接アップロードはしない（見た目が古い状態に戻るため）。
+公開用の鍵は [kajisho5/tower](https://github.com/kajisho5/tower) が用意し、期限の前に作り直す。
 
-※ Gitを使わない場合：ローカルで `hugo` を実行し、public/ の中身を Pages の Upload assets で上げる方法でも公開できる。
-
-## 記事の書き方
-- 記事は `content/articles/` に .md を追加するだけ。トップと一覧に自動で載る
-- フロントマター: title / description / date / tag / summary / disclosure（広告表記）/ toc: true（目次）
-- CTAボックスや結論ボックスはHTMLで書ける（hugo.toml で unsafe 許可済み）。比較記事の書き方をコピペすればよい
-- 見出し（##）がそのまま目次とアンカーになる
+公開を1つ前に戻すとき：Cloudflareの管理画面 → Workers & Pages → aoiro-note → Deployments → 戻したい公開の「…」→ Rollback to this deployment
 
 ## ASP申込チェックリスト（サイト公開後）
 - [ ] A8.net — 登録済み（パスワード再発行が先）。freee／マネーフォワード／弥生の提携申請

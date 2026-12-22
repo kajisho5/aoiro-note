@@ -1,0 +1,2 @@
+{{- /* ロゴ。引数: 白いロゴを使うなら true */ -}}
+{{- with resources.Get (cond . "logo/lockup-white.svg" "logo/lockup.svg") | fingerprint }}<img src="{{ .RelPermalink }}" width="210" height="46" alt="">{{ end -}}

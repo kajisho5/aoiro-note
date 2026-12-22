@@ -1,0 +1,9 @@
+<header class="top">
+  <a class="logo" href="{{ "/" | relURL }}" aria-label="{{ .Site.Title }} トップ">{{ partial "logo.html" .IsHome }}</a>
+  <nav aria-label="メインメニュー">
+    {{ range .Site.Menus.main }}<a href="{{ .URL | relURL }}">{{ .Name }}</a>
+    {{ end }}
+  </nav>
+  <details class="menu"><summary aria-label="メニュー"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 7h18M3 17h12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></summary>
+    <div>{{ range .Site.Menus.main }}<a href="{{ .URL | relURL }}">{{ .Name }}</a>{{ end }}<a href="{{ "/about/" | relURL }}">運営者情報</a></div></details>
+</header>

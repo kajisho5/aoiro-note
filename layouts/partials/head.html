@@ -1,0 +1,38 @@
+{{- $title := printf "%s | %s" .Title .Site.Title }}
+{{- if .IsHome }}{{ $title = printf "%s | フリーランスの青色申告と会計ソフトの実務メモ" .Site.Title }}{{ end }}
+{{- $desc := .Description | default .Site.Params.description }}
+{{- /* 共有画像。記事ごとの画像は tools/prepare.py が作る。無いときはサイト共通の画像を使う */}}
+{{- $image := "ogp.png" }}
+{{- if eq .Section "articles" }}{{ with .File }}{{ $own := printf "ogp/%s.png" .ContentBaseName }}{{ if fileExists (printf "static/%s" $own) }}{{ $image = $own }}{{ end }}{{ end }}{{ end -}}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<meta property="og:site_name" content="{{ .Site.Title }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:type" content="{{ if eq .Section "articles" | and .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="{{ $image | absURL }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $image | absURL }}">
+<meta name="theme-color" content="#1238DC">
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="48x48">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+{{- /* 見出しの書体。使う文字だけに絞ったファイルを tools/prepare.py が作る。無いときは端末の書体で表示する */}}
+{{- with resources.Get "gen/heading.woff2" }}{{ with . | fingerprint }}
+<link rel="preload" href="{{ .RelPermalink }}" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"LINE Seed JP";src:url({{ .RelPermalink }}) format("woff2");font-weight:700 800;font-display:swap}</style>
+{{- end }}{{ end }}
+{{- with resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}">
+{{- end }}
+{{ partial "jsonld.html" (dict "page" . "image" ($image | absURL) "desc" $desc) }}
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2591053009962162" crossorigin="anonymous"></script>

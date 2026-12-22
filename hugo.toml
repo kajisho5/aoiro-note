@@ -1,5 +1,6 @@
 baseURL = "https://aoiro-note.com/"
-languageCode = "ja"
+locale = "ja"
+timeZone = "Asia/Tokyo" # 記事の日付を日本時間として扱う
 title = "aoiro-note"
 hasCJKLanguage = true
 enableRobotsTXT = false # static/robots.txt を使用
@@ -36,10 +37,10 @@ enableRobotsTXT = false # static/robots.txt を使用
     url = "/articles/freee-mf-yayoi-hikaku/"
     weight = 1
   [[menu.main]]
-    name = "青色申告ガイド"
+    name = "青色申告の始め方"
     url = "/articles/aoiro-shinkoku-guide/"
     weight = 2
   [[menu.main]]
-    name = "運営者情報"
-    url = "/about/"
+    name = "記事一覧"
+    url = "/articles/"
     weight = 3

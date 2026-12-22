@@ -1,0 +1,2 @@
+{{- /* 指定した記事のリンク一覧。引数: slugs（ファイル名の配列）。見つからない記事は飛ばす */ -}}
+<ul class="pick">{{ range .slugs }}{{ with site.GetPage (printf "/articles/%s" .) }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ end }}</ul>

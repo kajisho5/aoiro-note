@@ -1,0 +1,8 @@
+{{ define "main" }}
+{{ $cats := eq .Data.Plural "categories" }}
+{{ partial "belt.html" (dict "current" "") }}
+<main id="main" class="w listing">
+  <header><h1>{{ if $cats }}分類から探す{{ else }}話題から探す{{ end }}</h1></header>
+  <ul class="rows">{{ range .Data.Terms.ByCount }}<li><a href="{{ .Page.RelPermalink }}"><b>{{ .Page.Title }}</b><span>{{ with .Page.Description }}{{ . }} {{ end }}{{ .Count }}本</span></a></li>{{ end }}</ul>
+</main>
+{{ end }}

@@ -1,0 +1,12 @@
+{{- /* サイト内検索。検索データは入力欄を触ったときに assets/js/search.js が読み込む */ -}}
+{{- $items := slice }}
+{{- range where site.RegularPages "Section" "articles" }}{{ $items = $items | append (dict "t" .Title "s" (.Params.summary | default "") "g" (delimit (.Params.tags | default slice) " ") "u" .RelPermalink) }}{{ end }}
+{{- $data := resources.FromString "search.json" ($items | jsonify) | fingerprint }}
+<form class="find" role="search" action="{{ "/articles/" | relURL }}" data-index="{{ $data.RelPermalink }}">
+  <label for="q">記事を探す</label>
+  <input id="q" type="search" placeholder="例：スマホ代、インボイス" autocomplete="off" enterkeyhint="search" aria-describedby="hits">
+  <div id="hits" role="status"></div>
+</form>
+{{- with resources.Get "js/search.js" | minify | fingerprint }}
+<script defer src="{{ .RelPermalink }}"></script>
+{{- end -}}

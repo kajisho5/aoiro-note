@@ -1,0 +1,37 @@
+# トップの左下に出す「いまやること」。公開した日の月（日本時間）で切り替わる
+"1":
+  heading: 1月にやっておくこと
+  picks: [kakutei-shinkoku-flow, shiharai-chosho, etax-hajimekata, kojo-checklist]
+"2":
+  heading: 申告の前に読むこと
+  picks: [etax-hajimekata, aoiro-kessansho, shinkoku-daiichi, kojo-checklist]
+"3":
+  heading: 申告と納税の期限の前に
+  picks: [nozei-houhou, shinkoku-daini, shohizei-shinkoku, aoiro-shinkoku-guide]
+"4":
+  heading: 申告が終わったら
+  picks: [kanpu-itsugo, shinkoku-hikae, shusei-shinkoku, shorui-hokan]
+"5":
+  heading: 帳簿を軽くするなら今
+  picks: [gesshi-routine, jidou-shiwake-rules, kamoku-rule, ryoshusho-seiri]
+"6":
+  heading: 住民税と国保の通知が届く前に
+  picks: [juminzei, kokuho, kokuho-keigen, zeikin-tsumitate]
+"7":
+  heading: 予定納税の通知が届いたら
+  picks: [yotei-nozei, shikin-calendar, nenkin-menjo, zeikin-tsumitate]
+"8":
+  heading: 上半期の数字を見直す
+  picks: [gesshi-review, shikin-guri-hyo, urikake-kaishu, kakaku-neage]
+"9":
+  heading: 申告期の前に整えること
+  picks: [denchoho, invoice-toroku-handan, jigyo-koza, tatekae-seisan]
+"10":
+  heading: 控除証明書が届きはじめたら
+  picks: [ideco-shomeisho, seimei-hoken-kojo, shakai-hoken-kojo, kojo-ichiran]
+"11":
+  heading: 年末までに始めること
+  picks: [nenmatsu-junbi, yotei-nozei, genka-shokyakku, ideco-shomeisho]
+"12":
+  heading: 年内にやっておくこと
+  picks: [nenmatsu-junbi, kojo-checklist, furusato-nozei, kyosai-ideco]
