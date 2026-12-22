@@ -1,13 +1,13 @@
 {{ define "main" }}
 {{ $isArticle := eq .Section "articles" }}
-{{ $cat := false }}{{ with .GetTerms "categories" }}{{ $cat = index . 0 }}{{ end }}
-{{ if $isArticle }}{{ partial "belt.html" (dict "current" (cond (ne $cat false) ($cat).Data.Term "")) }}{{ end }}
+{{ $cat := false }}{{ $key := "" }}{{ with .GetTerms "categories" }}{{ $cat = index . 0 }}{{ $key = $cat.Data.Term }}{{ end }}
+{{ if $isArticle }}{{ partial "belt.html" (dict "current" $key) }}{{ end }}
 {{ $toc := and .Params.toc (in .TableOfContents "<li>") }}
 <main id="main" class="art{{ if not $toc }} plain{{ end }}">
   <article>
     <h1>{{ .Title }}</h1>
     {{ if $isArticle }}
-    <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006年1月2日" }}</time>{{ if gt .Lastmod .Date }}<span><time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2006年1月2日" }}</time>更新</span>{{ end }}<span>{{ .ReadingTime }}分で読めます</span>{{ with .Params.disclosure }}<a href="#ad-note">広告を含みます</a>{{ end }}</p>
+    <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006年1月2日" }}</time>{{ if gt .Lastmod .Date }}<span><time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2006年1月2日" }}</time>更新</span>{{ end }}<span>{{ .ReadingTime }}分で読めます</span>{{ with .Params.disclosure | default .Site.Params.disclosure }}<a href="#ad-note">広告を含みます</a>{{ end }}</p>
     {{ end }}
     {{ if $toc }}<details class="toc sp"><summary>目次</summary>{{ .TableOfContents }}</details>{{ end }}
     <div class="body">{{ .Content }}</div>
@@ -31,7 +31,7 @@
       <h2>この記事を書いた人</h2>
       <p><a href="{{ "/about/" | relURL }}">{{ .Site.Params.author }}</a></p>
       <p>{{ .Site.Params.authorBio }}</p>
-      {{ with .Params.disclosure }}<p class="fine" id="ad-note">{{ . }}</p>{{ end }}
+      {{ with .Params.disclosure | default .Site.Params.disclosure }}<p class="fine" id="ad-note">{{ . }}</p>{{ end }}
     </section>
     {{ end }}
   </article>

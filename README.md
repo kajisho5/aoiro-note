@@ -17,7 +17,7 @@
 tools/build.sh            # 本番と同じ手順で public/ に書き出し、公開前の確認まで行う
 .venv/bin/hugo server     # http://localhost:1313 でプレビュー（1回 build.sh を動かした後）
 ```
-必要なもの：Python 3.10以降。Hugoなどのツールは `tools/requirements.txt` のバージョンが自動で入る。
+必要なもの：Python 3.11以降。Hugoなどのツールは `tools/requirements.txt` のバージョンが自動で入る。
 
 ## 公開手順
 mainにpushすると、GitHub Actionsが自動でCloudflare Pagesに公開する。Cloudflareへの直接アップロードはしない（見た目が古い状態に戻るため）。
