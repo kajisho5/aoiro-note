@@ -153,7 +153,7 @@ e-Taxでの申告は、会計ソフトで申告書データを作成し、その
 受信通知が届いた時点で提出が完了したことになりますが、控えとして申告データや受信通知の画面を保存しておくと、後日の確認や融資申込の際にも役立ちます。制度の細かい要件や個別の判断に迷う場合は、税務署または税理士に確認することをおすすめします。
 
 <div class="cta-box">
-<p><strong>マネーフォワード クラウド確定申告 公式サイト</strong><br>確定申告書の作成からe-Tax送信まで対応しています</p>
-<a class="btn" href="https://px.a8.net/svt/ejp?a8mat=4BGAV0+1IRWFM+4JGQ+BWVTE" rel="sponsored nofollow">マネーフォワードの公式サイトを見る</a>
-<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BGAV0+1IRWFM+4JGQ+BWVTE" alt="">
+<p><strong>会計freee 公式サイト</strong><br>確定申告書の作成からe-Tax送信まで対応しています。運営者は会計freeeを使っています</p>
+<a class="btn" href="https://px.a8.net/svt/ejp?a8mat=4BGAV0+1DEZZM+3SPO+9FDXOI" rel="sponsored nofollow">freeeの公式サイトを見る</a>
+<img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BGAV0+1DEZZM+3SPO+9FDXOI" alt="">
 </div>

@@ -172,8 +172,6 @@ Webデザインを個人で請け負うフリーランスを想定した、架�
 
 <div class="cta-box">
 <p><strong>開業届は無料の作成サービスで作れます</strong><br>フォーム入力で開業届と青色申告承認申請書を作成できるサービスがあります</p>
-<a class="btn" href="https://px.a8.net/svt/ejp?a8mat=4BGAV0+276O8I+4JGQ+1NQUK2" rel="sponsored nofollow">マネーフォワード クラウド開業届を見る</a>
-<img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BGAV0+276O8I+4JGQ+1NQUK2" alt="">
-<p style="margin-top:12px"><a href="https://px.a8.net/svt/ejp?a8mat=4BGAV0+22F7EA+35XE+HZPWI" rel="sponsored nofollow">弥生のかんたん開業届はこちら</a></p>
+<a class="btn" href="https://px.a8.net/svt/ejp?a8mat=4BGAV0+22F7EA+35XE+HZPWI" rel="sponsored nofollow">弥生のかんたん開業届を見る</a>
 <img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BGAV0+22F7EA+35XE+HZPWI" alt="">
 </div>

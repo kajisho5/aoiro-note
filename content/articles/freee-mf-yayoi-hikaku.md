@@ -68,12 +68,6 @@ freeeは「簿記の知識がなくても使える」設計が最大の特徴で
 
 仕訳の自動提案の精度も高く、複数の事業や副業の収入をまとめて管理したいケースで力を発揮します。請求書・経費・給与などクラウドシリーズ全体で揃えられる点も特徴です。
 
-<div class="cta-box">
-<p><strong>マネーフォワード クラウド確定申告 公式サイト</strong></p>
-<a class="btn" href="https://px.a8.net/svt/ejp?a8mat=4BGAV0+1IRWFM+4JGQ+BWVTE" rel="sponsored nofollow">マネーフォワードの公式サイトを見る</a>
-<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BGAV0+1IRWFM+4JGQ+BWVTE" alt="">
-</div>
-
 ## 弥生青色申告オンラインの特徴
 
 弥生は会計ソフトの老舗で、青色申告オンラインは個人事業主専用の設計です。セルフプランは低価格で、確定申告シーズンに合わせた初年度無料のキャンペーンが行われることもあります（申込時期により内容が変わります）。
